@@ -6,7 +6,7 @@
   <title>Dashboard du bot</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="/style.css">
   <script src="/theme.js"></script>
 </head>
@@ -26,8 +26,9 @@
     <section id="view-login" class="view hidden">
       <div class="landing">
         <div class="landing-hero">
-          <img class="landing-logo bot-avatar" alt="">
-          <h1><span class="bot-name">1FA</span> <span class="landing-sub">— One For All</span></h1>
+          <div class="landing-text">
+          <p class="landing-brand"><span class="bot-name">1FA</span> — One For All</p>
+          <h1>Ton serveur, piloté par un cochon</h1>
           <p class="landing-tagline">Le bot Discord tout-en-un, puissant et <b>100 % gratuit</b> pour tout le monde.</p>
           <div class="landing-buttons">
             <a class="btn primary big invite-link" href="#" target="_blank" rel="noopener">➕ Ajouter à Discord</a>
@@ -36,6 +37,8 @@
           <p class="landing-stats hidden"><b id="about-servers"></b> serveurs · <b id="about-members"></b> membres</p>
           <p class="credit">Made by <b class="creator-name"></b></p>
           <p class="credit-free">💚 1FA est 100 % gratuit. Si tu as payé pour l’avoir, c’est une arnaque : <a class="official-link" href="#" target="_blank" rel="noopener">version officielle</a></p>
+          </div>
+          <img class="landing-rivet" src="/mascot/rivet-fly.webp" alt="Rivet, la mascotte de 1FA : un cochon-robot pilote rouge et noir, en plein vol">
         </div>
         <div class="landing-grid">
           <div class="landing-card"><span>👋</span><h3>Bienvenue & captcha</h3><p>Message, image personnalisée, MP, rôles automatiques et vérification anti-bots.</p></div>
@@ -124,12 +127,13 @@
               <p class="muted">Configure ton bot module par module. Les changements s’appliquent tout de suite sur Discord.</p>
               <label class="bot-lang" title="Messages, embeds et boutons du bot sur ce serveur.">🌐 Langue du bot
                 <select id="bot-lang" translate="no"><option value="fr">🇫🇷 Français</option><option value="en">🇬🇧 English</option></select></label>
-            </div>
             <div class="stats">
               <div class="stat"><strong id="stat-members"></strong><span>membres</span></div>
               <a class="stat" href="/staff" target="_blank"><strong id="stat-open"></strong><span>tickets ouverts</span></a>
               <a class="stat warn" href="/staff" target="_blank"><strong id="stat-waiting"></strong><span>en attente</span></a>
             </div>
+            </div>
+            <img class="hero-rivet" src="/mascot/rivet-fly.webp" alt="">
           </div>
 
           <div id="home-sections"></div>
