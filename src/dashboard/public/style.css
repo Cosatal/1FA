@@ -274,7 +274,7 @@ main { min-height: calc(100vh - 64px); }
 @media (prefers-reduced-motion: reduce) { .landing-rivet { animation: none; transform: rotate(-6deg); } }
 .landing-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
 .landing-card { background: var(--panel); border-radius: var(--r-lg); padding: 20px; border: 1px solid var(--border); }
-.landing-card span { font-size: 26px; }
+.landing-card .ico { width: 30px; height: 30px; color: var(--accent-2); }
 .landing-card h3 { margin: 10px 0 6px; font-size: 16px; }
 .landing-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
 
@@ -373,7 +373,7 @@ main { min-height: calc(100vh - 64px); }
 .tab:hover { background: var(--panel); color: var(--text); transform: translateX(3px); }
 .tab:active { transform: translateX(3px) scale(0.98); }
 .tab.active { background: var(--tab-active-bg, #ffffff); color: var(--tab-active-text, #1a0306); font-weight: 600; }
-.tab .ico { width: 22px; text-align: center; font-size: 16px; }
+.tab .ico { width: 20px; height: 20px; flex-shrink: 0; }
 .tab .ext { margin-left: auto; color: var(--muted); font-size: 12px; }
 .tab .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--border); flex-shrink: 0; margin-right: -4px; }
 .tab .dot.on { background: var(--dot-on, #ffffff); box-shadow: 0 0 8px var(--dot-on, #ffffff); }
@@ -423,9 +423,10 @@ a.stat:hover { border-color: var(--accent); }
 }
 .module:hover { transform: translateY(-3px); border-color: var(--border); box-shadow: 0 14px 30px var(--shadow); }
 .mod-icon {
-  width: 52px; height: 52px; border-radius: var(--r-md); display: grid; place-items: center; font-size: 26px; margin-bottom: 16px;
+  width: 52px; height: 52px; border-radius: var(--r-md); display: grid; place-items: center; margin-bottom: 16px; color: var(--accent-2);
   background: var(--panel-2);
 }
+.mod-icon svg { width: 26px; height: 26px; }
 .module h3 { font-size: 17px; font-weight: 700; margin: 0 0 6px; }
 .module p { color: var(--muted); font-size: 13.5px; margin: 0 0 18px; flex: 1; }
 .mod-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
