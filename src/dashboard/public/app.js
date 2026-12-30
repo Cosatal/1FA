@@ -173,42 +173,42 @@ const feature = (name, word) => ({
   on: (s, f) => Boolean(f[name]?.enabled || f[name]?.count),
 });
 const MODULES = [
-  { group: 'Essentiels', tab: 'welcome', icon: '👋', title: 'Bienvenue', toggle: 'welcome', text: 'Accueille chaque nouveau membre avec un message et une image personnalisée à son nom.' },
-  { group: 'Essentiels', tab: 'levels', icon: '🏆', title: 'Niveaux', text: 'XP en discutant et en vocal, rôles débloqués aux paliers, carte /rank et classement public.', ...feature('levels') },
+  { group: 'Essentiels', tab: 'welcome', icon: 'welcome', title: 'Bienvenue', toggle: 'welcome', text: 'Accueille chaque nouveau membre avec un message et une image personnalisée à son nom.' },
+  { group: 'Essentiels', tab: 'levels', icon: 'levels', title: 'Niveaux', text: 'XP en discutant et en vocal, rôles débloqués aux paliers, carte /rank et classement public.', ...feature('levels') },
   {
-    group: 'Essentiels', tab: 'roles', icon: '🎭', title: 'Rôles-réactions', text: 'Les membres se donnent eux-mêmes des rôles avec des boutons, un menu ou des réactions.',
+    group: 'Essentiels', tab: 'roles', icon: 'roles', title: 'Rôles-réactions', text: 'Les membres se donnent eux-mêmes des rôles avec des boutons, un menu ou des réactions.',
     badge: (s) => s.rolePanels && plural(s.rolePanels, 'panneau'), on: (s) => s.rolePanels > 0,
   },
   {
-    group: 'Essentiels', tab: 'moderation', icon: '🛡️', title: 'Modération', text: 'Filtres automatiques (mots, liens, spam…), avertissements et logs des sanctions.',
+    group: 'Essentiels', tab: 'moderation', icon: 'moderation', title: 'Modération', text: 'Filtres automatiques (mots, liens, spam…), avertissements et logs des sanctions.',
     badge: (s) => s.moderationFilters && `${plural(s.moderationFilters, 'filtre')} actif${s.moderationFilters > 1 ? 's' : ''}`, on: (s) => s.moderationFilters > 0,
   },
   {
-    group: 'Sécurité', tab: 'captcha', icon: '🔐', title: 'Captcha', text: 'Vérifie que chaque nouveau membre est humain avant de lui ouvrir le serveur : 4 niveaux de sécurité.',
+    group: 'Sécurité', tab: 'captcha', icon: 'captcha', title: 'Captcha', text: 'Vérifie que chaque nouveau membre est humain avant de lui ouvrir le serveur : 4 niveaux de sécurité.',
     badge: () => state.data.captcha.enabled && 'Actif', on: () => state.data.captcha.enabled,
   },
-  { group: 'Sécurité', tab: 'antiRaid', icon: '🚨', title: 'Anti-raid', text: 'Verrouille le serveur si trop de comptes arrivent d’un coup, et bloque les comptes trop récents.', ...feature('antiRaid') },
-  { group: 'Sécurité', tab: 'cases', icon: '⚖️', title: 'Cas et appels', text: 'Chaque sanction a un numéro, et le membre sanctionné peut faire appel avec un formulaire.', ...feature('cases') },
-  { group: 'Sécurité', tab: 'aiModeration', icon: '🤖', title: 'Modération IA', text: 'L’IA repère les messages toxiques et les signale au staff, même sans mot interdit.', ...feature('aiModeration') },
-  { group: 'Sécurité', tab: 'invites', icon: '📨', title: 'Invitations', text: 'Découvre qui a invité chaque nouveau membre et affiche le classement des inviteurs.', ...feature('invites') },
-  { group: 'Gestion du serveur', tab: 'tickets', icon: '🎫', title: 'Tickets', toggle: 'tickets', text: 'Un bouton « Ouvrir un ticket » crée un salon privé entre le membre et le staff, avec l’IA en option.' },
-  { group: 'Gestion du serveur', tab: 'commands', icon: '⌨️', title: 'Commandes perso', text: 'Crée tes propres commandes slash avec leur réponse, en texte ou en embed.', ...feature('commands', 'commande') },
-  { group: 'Gestion du serveur', tab: 'autoMessages', icon: '⏰', title: 'Messages auto', text: 'Un message posté à intervalle régulier : rappel des règles, liens utiles…', ...feature('autoMessages', 'message') },
-  { group: 'Gestion du serveur', tab: 'announce', icon: '📢', title: 'Annonces', text: 'Rédige une annonce (embed ou Components V2) et publie-la dans le salon de ton choix.', on: () => true },
-  { group: 'Gestion du serveur', tab: 'polls', icon: '📊', title: 'Sondages', text: 'Des sondages natifs Discord, avec vote dans le message et résultats en direct.', on: () => true },
-  { group: 'Communauté', tab: 'suggestions', icon: '💡', title: 'Suggestions', text: 'Les membres proposent des idées, tout le monde vote, le staff accepte ou refuse.', ...feature('suggestions') },
-  { group: 'Communauté', tab: 'starboard', icon: '⭐', title: 'Starboard', text: 'Les messages qui reçoivent le plus d’étoiles sont mis en avant dans un salon.', ...feature('starboard') },
-  { group: 'Communauté', tab: 'birthdays', icon: '🎂', title: 'Anniversaires', text: 'Le bot souhaite les anniversaires et donne un rôle pour la journée.', ...feature('birthdays') },
+  { group: 'Sécurité', tab: 'antiRaid', icon: 'antiRaid', title: 'Anti-raid', text: 'Verrouille le serveur si trop de comptes arrivent d’un coup, et bloque les comptes trop récents.', ...feature('antiRaid') },
+  { group: 'Sécurité', tab: 'cases', icon: 'cases', title: 'Cas et appels', text: 'Chaque sanction a un numéro, et le membre sanctionné peut faire appel avec un formulaire.', ...feature('cases') },
+  { group: 'Sécurité', tab: 'aiModeration', icon: 'aiModeration', title: 'Modération IA', text: 'L’IA repère les messages toxiques et les signale au staff, même sans mot interdit.', ...feature('aiModeration') },
+  { group: 'Sécurité', tab: 'invites', icon: 'invites', title: 'Invitations', text: 'Découvre qui a invité chaque nouveau membre et affiche le classement des inviteurs.', ...feature('invites') },
+  { group: 'Gestion du serveur', tab: 'tickets', icon: 'tickets', title: 'Tickets', toggle: 'tickets', text: 'Un bouton « Ouvrir un ticket » crée un salon privé entre le membre et le staff, avec l’IA en option.' },
+  { group: 'Gestion du serveur', tab: 'commands', icon: 'commands', title: 'Commandes perso', text: 'Crée tes propres commandes slash avec leur réponse, en texte ou en embed.', ...feature('commands', 'commande') },
+  { group: 'Gestion du serveur', tab: 'autoMessages', icon: 'autoMessages', title: 'Messages auto', text: 'Un message posté à intervalle régulier : rappel des règles, liens utiles…', ...feature('autoMessages', 'message') },
+  { group: 'Gestion du serveur', tab: 'announce', icon: 'announce', title: 'Annonces', text: 'Rédige une annonce (embed ou Components V2) et publie-la dans le salon de ton choix.', on: () => true },
+  { group: 'Gestion du serveur', tab: 'polls', icon: 'polls', title: 'Sondages', text: 'Des sondages natifs Discord, avec vote dans le message et résultats en direct.', on: () => true },
+  { group: 'Communauté', tab: 'suggestions', icon: 'suggestions', title: 'Suggestions', text: 'Les membres proposent des idées, tout le monde vote, le staff accepte ou refuse.', ...feature('suggestions') },
+  { group: 'Communauté', tab: 'starboard', icon: 'starboard', title: 'Starboard', text: 'Les messages qui reçoivent le plus d’étoiles sont mis en avant dans un salon.', ...feature('starboard') },
+  { group: 'Communauté', tab: 'birthdays', icon: 'birthdays', title: 'Anniversaires', text: 'Le bot souhaite les anniversaires et donne un rôle pour la journée.', ...feature('birthdays') },
   {
-    group: 'Communauté', tab: 'giveaways', icon: '🎉', title: 'Giveaways', text: 'Fais gagner des lots : participation en un clic, tirage au sort automatique.',
+    group: 'Communauté', tab: 'giveaways', icon: 'giveaways', title: 'Giveaways', text: 'Fais gagner des lots : participation en un clic, tirage au sort automatique.',
     badge: (s) => s.giveawaysActive && `${plural(s.giveawaysActive, 'giveaway')} en cours`, on: (s) => s.giveawaysActive > 0,
   },
-  { group: 'Utilitaires', tab: 'tempVoice', icon: '🔊', title: 'Vocaux temporaires', text: 'Chacun crée son propre salon vocal en un clic, supprimé quand il se vide.', ...feature('tempVoice') },
-  { group: 'Utilitaires', tab: 'aiTools', icon: '✨', title: 'Outils IA', text: '/resume, /traduire, traduction par drapeau et création d’images avec /image.', ...feature('aiTools') },
-  { group: 'Utilitaires', tab: 'gameServers', icon: '🎮', title: 'Serveurs de jeu', text: 'Statut en direct, alerte de crash, redémarrages annoncés et commandes RCON (/serveur).', ...feature('gameServers') },
-  { group: 'Utilitaires', tab: 'counters', icon: '📈', title: 'Compteurs', text: 'Des salons qui affichent le nombre de membres, de boosts… mis à jour tout seuls.', ...feature('counters', 'compteur') },
+  { group: 'Utilitaires', tab: 'tempVoice', icon: 'tempVoice', title: 'Vocaux temporaires', text: 'Chacun crée son propre salon vocal en un clic, supprimé quand il se vide.', ...feature('tempVoice') },
+  { group: 'Utilitaires', tab: 'aiTools', icon: 'aiTools', title: 'Outils IA', text: '/resume, /traduire, traduction par drapeau et création d’images avec /image.', ...feature('aiTools') },
+  { group: 'Utilitaires', tab: 'gameServers', icon: 'gameServers', title: 'Serveurs de jeu', text: 'Statut en direct, alerte de crash, redémarrages annoncés et commandes RCON (/serveur).', ...feature('gameServers') },
+  { group: 'Utilitaires', tab: 'counters', icon: 'counters', title: 'Compteurs', text: 'Des salons qui affichent le nombre de membres, de boosts… mis à jour tout seuls.', ...feature('counters', 'compteur') },
   {
-    group: 'Utilitaires', tab: 'alerts', icon: '🔔', title: 'Alertes réseaux', text: 'Twitch, YouTube, Reddit, X, Instagram, TikTok : préviens ton serveur à chaque nouveauté.',
+    group: 'Utilitaires', tab: 'alerts', icon: 'alerts', title: 'Alertes réseaux', text: 'Twitch, YouTube, Reddit, X, Instagram, TikTok : préviens ton serveur à chaque nouveauté.',
     badge: (s) => s.alerts && plural(s.alerts, 'alerte'), on: (s) => s.alerts > 0,
   },
 ];
@@ -229,7 +229,7 @@ function renderHome() {
       : `<button class="mod-btn open">Configurer</button>`;
     const badge = m.badge?.(stats, features);
     return `<div class="module" data-open="${m.tab}">
-      <div class="mod-top"><div class="mod-icon">${m.icon}</div>${badge ? `<span class="mod-badge blue">${badge}</span>` : ''}</div>
+      <div class="mod-top"><div class="mod-icon"><svg aria-hidden="true"><use href="/icons.svg#${m.icon}"/></svg></div>${badge ? `<span class="mod-badge blue">${badge}</span>` : ''}</div>
       <h3>${m.title}</h3>
       <p>${m.text}</p>
       <div class="mod-foot">${action}<span class="mod-link">Ouvrir →</span></div>
@@ -237,7 +237,7 @@ function renderHome() {
   };
   const groups = [...new Set(MODULES.map((m) => m.group))];
   const tools = `<a class="module" href="/staff" target="_blank">
-      <div class="mod-top"><div class="mod-icon">🗂️</div>${stats.waitingTickets ? `<span class="mod-badge">${stats.waitingTickets} en attente</span>` : ''}</div>
+      <div class="mod-top"><div class="mod-icon"><svg aria-hidden="true"><use href="/icons.svg#staff"/></svg></div>${stats.waitingTickets ? `<span class="mod-badge">${stats.waitingTickets} en attente</span>` : ''}</div>
       <h3>Panel des tickets</h3>
       <p>Lis les tickets, réponds aux membres et retrouve l’historique de chacun. Accessible à tout le staff.</p>
       <div class="mod-foot"><span class="mod-btn open">Ouvrir ↗</span></div>
