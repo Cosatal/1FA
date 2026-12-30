@@ -8,6 +8,7 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else "rivet.png"
 SAMPLES = int(sys.argv[2]) if len(sys.argv) > 2 else 96
 SIZE = int(sys.argv[3]) if len(sys.argv) > 3 else 1000
 VIEW = sys.argv[4] if len(sys.argv) > 4 else "front"
+POSE = sys.argv[5] if len(sys.argv) > 5 else "wave"  # wave | fly | peek
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -121,6 +122,7 @@ def ear(side):
 
 # ---------- head (front = -Y) ----------
 HZ = 0.0
+_before_head = set(bpy.data.objects)
 sphere((0, 0, HZ), (1, 0.95, 0.93), M_METAL)
 ear(1)
 ear(-1)
@@ -169,6 +171,8 @@ for side in (1, -1):
 # scarf
 torus((0, -0.02, HZ - 0.84), 0.64, 0.11, M_RED, rot=(6, 0, 0), scale=(1, 0.92, 0.8))
 
+HEAD_OBJECTS = set(bpy.data.objects) - _before_head
+
 # ---------- body: little armoured pilot with a jetpack ----------
 BZ = HZ - 1.5
 sphere((0, 0, BZ), (0.56, 0.5, 0.58), M_DARK)
@@ -194,13 +198,19 @@ for side in (1, -1):
         p.use_smooth = True
     place(t, (0.3 * side, 0.42, BZ + 0.08), (0, 0, 0), material=M_LEATHER)
     torus((0.3 * side, 0.42, BZ - 0.3), 0.15, 0.04, M_CHROME)
-    sphere((0.3 * side, 0.42, BZ - 0.45), (0.1, 0.1, 0.2), M_FLAME)
+    sphere((0.3 * side, 0.42, BZ - 0.6 if POSE == "fly" else BZ - 0.45), (0.11, 0.11, 0.42 if POSE == "fly" else 0.2), M_FLAME)
 
 # arms: shoulder ball, a capsule joined to it, mitten; right arm waving clear of the scarf
 SR = (0.5, 0, BZ + 0.24)
 SL = (-0.5, 0, BZ + 0.24)
 HR = (1.0, -0.12, BZ + 0.72)
 HL = (-0.72, -0.05, BZ - 0.3)
+if POSE == "fly":  # arms spread wide, like gliding
+    HR = (1.08, -0.18, BZ + 0.5)
+    HL = (-1.08, -0.18, BZ + 0.5)
+if POSE == "peek":  # both hands forward, gripping a ledge in front of the chest
+    HR = (0.56, -0.92, BZ + 0.22)
+    HL = (-0.56, -0.92, BZ + 0.22)
 sphere(SR, (0.17, 0.17, 0.17), M_LEATHER)
 sphere(SL, (0.17, 0.17, 0.17), M_LEATHER)
 limb(SR, HR, 0.12, M_DARK)
@@ -213,10 +223,33 @@ for side in (1, -1):
     sphere((0.22 * side, -0.02, BZ - 0.56), (0.15, 0.15, 0.16), M_DARK)
     sphere((0.23 * side, -0.1, BZ - 0.76), (0.17, 0.24, 0.12), M_LEATHER)
 
+# ---------- pose ----------
+def rig(objects, pivot, rot_deg):
+    root = bpy.data.objects.new("pivot", None)
+    scene.collection.objects.link(root)
+    root.location = pivot
+    bpy.context.view_layer.update()  # the pivot's world matrix must be current before parenting
+    for o in objects:
+        if o.parent is None:
+            mw = o.matrix_world.copy()
+            o.parent = root
+            o.matrix_parent_inverse = root.matrix_world.inverted()
+            o.matrix_world = mw
+    root.rotation_euler = [math.radians(a) for a in rot_deg]
+    bpy.context.view_layer.update()
+    return root
+
+if POSE == "fly":
+    rig(HEAD_OBJECTS, (0, 0, HZ - 0.8), (-6, 8, 6))
+    rig([o for o in bpy.data.objects if o.type in ("MESH", "FONT", "EMPTY")], (0, 0, BZ), (4, -16, 28))
+if POSE == "peek":
+    rig(HEAD_OBJECTS, (0, 0, HZ - 0.8), (10, 0, -12))
+
 # ---------- stage ----------
-bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 0, BZ - 0.9))
-bpy.context.object.data.materials.append(M_GROUND)
-bpy.context.object.is_shadow_catcher = True
+if POSE == "wave":
+    bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 0, BZ - 0.9))
+    bpy.context.object.data.materials.append(M_GROUND)
+    bpy.context.object.is_shadow_catcher = True
 
 world = bpy.data.worlds.new("w")
 scene.world = world
@@ -246,7 +279,18 @@ cam_data.lens = 70
 cam = bpy.data.objects.new("cam", cam_data)
 scene.collection.objects.link(cam)
 cam.location = (2.6, -8.2, 0.9) if VIEW == "front" else (-3.2, 7.9, 1.4)
-direction = Vector((0, 0, -0.75)) - cam.location
+if POSE == "fly":
+    cam.location = (2.6, -8.2, 1.6)
+if POSE == "peek":
+    cam.location = (0.6, -8.4, 0.2)
+target = Vector((0, 0, -0.75))
+if POSE != "wave":
+    pts = [o.matrix_world @ Vector(c) for o in bpy.data.objects if o.type in ("MESH", "FONT") for c in o.bound_box]
+    lo = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
+    hi = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
+    target = (lo + hi) / 2
+    cam.location = target + (cam.location - Vector((0, 0, -0.75)))
+direction = target - cam.location
 cam.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
 scene.camera = cam
 
