@@ -216,7 +216,7 @@ const MODULES = [
 function renderHome() {
   if (!state.data) return;
   const { guild, stats, features = {} } = state.data;
-  $('#home-title').textContent = `Salut ${state.me.user.username} 👋`;
+  $('#home-title').textContent = `Salut ${state.me.user.username}`;
   $('#stat-members').textContent = guild.members.toLocaleString('fr-FR');
   $('#stat-open').textContent = stats.openTickets;
   $('#stat-waiting').textContent = stats.waitingTickets;
